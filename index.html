@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>TV Jogos do Bruno</title>
+<style>body{background:#0b0b1e;color:#fff;font-family:Arial,sans-serif;margin:0;padding:40px}
+h1{font-size:48px} .jogo{font-size:32px;padding:18px 24px;margin:12px 0;background:#1b1b3a;border-radius:14px}
+.jogo.sel{background:#5b2ee5;outline:4px solid #fff} #game{width:100%;height:80vh}</style></head>
+<body><h1>🎮 TV Jogos do Bruno</h1><div id="lista">Carregando jogos...</div><div id="game"></div>
+<script>
+var jogos=[],sel=0;
+function desenha(){var h='';for(var i=0;i<jogos.length;i++){h+='<div class="jogo'+(i===sel?' sel':'')+'" onclick="inicia(jogos['+i+'])">'+jogos[i]+'</div>';}
+document.getElementById('lista').innerHTML=h||'Coloque suas ROMs na pasta roms e recarregue.';}
+var x=new XMLHttpRequest();x.open('GET','/roms.json',true);x.onreadystatechange=function(){if(x.readyState===4){try{jogos=JSON.parse(x.responseText);}catch(e){jogos=[];}desenha();}};x.send();
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowDown'){sel=Math.min(sel+1,jogos.length-1);desenha();}
+ if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);desenha();}
+ if(e.key==='Enter'&&jogos.length){inicia(jogos[sel]);}});
+function inicia(rom){document.getElementById('lista').style.display='none';
+ window.EJS_player='#game';window.EJS_core='snes';window.EJS_gameUrl='/roms/'+encodeURIComponent(rom);
+ window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
+ var s=document.createElement('script');s.src='https://cdn.emulatorjs.org/stable/data/loader.js';
+ document.body.appendChild(s);}
+var teclas={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',b:'z',a:'x',y:'a',x:'s',start:'Enter',select:'Shift'};
+var estAnt={};
+setInterval(function(){var x=new XMLHttpRequest();x.open('GET','/estado',true);
+x.onreadystatechange=function(){if(x.readyState===4){try{var e=JSON.parse(x.responseText);
+for(var k in teclas){if(e[k]!==estAnt[k]){estAnt[k]=e[k];
+var tipo=e[k]==='1'?'keydown':'keyup';
+document.dispatchEvent(new KeyboardEvent(tipo,{key:teclas[k],bubbles:true}));
+window.dispatchEvent(new KeyboardEvent(tipo,{key:teclas[k],bubbles:true}));}}
+}catch(err){}}};x.send();},80);
+</script></body></html>
