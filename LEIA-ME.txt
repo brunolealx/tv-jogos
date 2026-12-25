@@ -1,0 +1,11 @@
+TV JOGOS DO BRUNO - Super Nintendo na TV pelo navegador
+========================================================
+1. Coloque suas ROMs de Super Nintendo (.smc, .sfc ou .zip) na pasta roms.
+2. No notebook: python servidor.py
+3. Ele mostra um endereço tipo http://192.168.0.10:8000
+4. Na TV (mesma rede Wi-Fi), abra o navegador e digite esse endereço.
+5. Escolha o jogo com as setas do controle e aperte OK/Enter.
+
+Controles no jogo: setas = direcional, Z/X/A/S = botões, Enter = Start.
+Se a TV não abrir ou travar, o navegador dela não aguentou o emulador;
+aí o caminho é aparelhinho HDMI.
