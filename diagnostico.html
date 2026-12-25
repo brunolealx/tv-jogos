@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Diagnóstico da TV</title>
+<style>body{background:#0b0b1e;color:#fff;font-family:Arial;padding:30px;font-size:26px}
+.ok{color:#7CFC00}.nao{color:#ff6666}li{margin:10px 0}</style></head>
+<body><h1>🔍 Diagnóstico da TV</h1><ul id="r"></ul>
+<p>Aperte botões do controle remoto e, se tiver, conecte um controle Bluetooth/USB na TV e aperte botões dele.</p>
+<p id="tecla" style="color:#7CFC00"></p>
+<script>
+function item(nome,ok,extra){var li=document.createElement('li');
+li.innerHTML=(ok?'<span class="ok">SIM</span>':'<span class="nao">NAO</span>')+' - '+nome+(extra?' ('+extra+')':'');
+document.getElementById('r').appendChild(li);}
+item('Navegador',true,navigator.userAgent);
+item('Tela',true,screen.width+'x'+screen.height);
+item('WebAssembly (emulador)',typeof WebAssembly!=='undefined');
+try{var c=document.createElement('canvas');item('WebGL',!!(c.getContext('webgl')||c.getContext('experimental-webgl')));}catch(e){item('WebGL',false);}
+item('Canvas 2D',!!document.createElement('canvas').getContext('2d'));
+item('Audio',typeof AudioContext!=='undefined'||typeof webkitAudioContext!=='undefined');
+item('Gamepad API (controle direto)',typeof navigator.getGamepads==='function');
+item('Fetch',typeof fetch==='function');
+item('XMLHttpRequest',typeof XMLHttpRequest!=='undefined');
+item('LocalStorage',typeof localStorage!=='undefined');
+item('Internet (CDN do emulador)',false,'testando...');
+var x=new XMLHttpRequest();x.open('GET','https://cdn.emulatorjs.org/stable/data/loader.js',true);
+x.onreadystatechange=function(){if(x.readyState===4){item('Internet chegou no CDN',x.status===200,'status '+x.status);}};
+try{x.send();}catch(e){}
+document.addEventListener('keydown',function(e){
+document.getElementById('tecla').innerHTML='Tecla recebida: '+e.key+' (codigo '+e.keyCode+')';});
+setInterval(function(){if(navigator.getGamepads){var g=navigator.getGamepads();
+for(var i=0;i<g.length;i++){if(g[i]){document.getElementById('tecla').innerHTML='Controle na TV: '+g[i].id;}}}},1000);
+</script></body></html>
