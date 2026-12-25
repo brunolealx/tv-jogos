@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controle TV Jogos</title><style>body{background:#0b0b1e;color:#fff;font-family:Arial;text-align:center;padding:30px}
+button{font-size:28px;padding:24px;margin:8px;border-radius:16px;border:0;background:#5b2ee5;color:#fff;min-width:90px}</style></head>
+<body><h1>🎮 Controle</h1><p id="st">Conecte o controle Bluetooth e aperte um botão dele.</p>
+<div><button ontouchstart="envia('up',1)" ontouchend="envia('up',0)">⬆</button></div>
+<div><button ontouchstart="envia('left',1)" ontouchend="envia('left',0)">⬅</button>
+<button ontouchstart="envia('down',1)" ontouchend="envia('down',0)">⬇</button>
+<button ontouchstart="envia('right',1)" ontouchend="envia('right',0)">➡</button></div>
+<div><button ontouchstart="envia('b',1)" ontouchend="envia('b',0)">B</button>
+<button ontouchstart="envia('a',1)" ontouchend="envia('a',0)">A</button>
+<button ontouchstart="envia('y',1)" ontouchend="envia('y',0)">Y</button>
+<button ontouchstart="envia('x',1)" ontouchend="envia('x',0)">X</button></div>
+<div><button ontouchstart="envia('start',1)" ontouchend="envia('start',0)">START</button></div>
+<script>
+function envia(k,v){var x=new XMLHttpRequest();x.open('GET','/tecla?k='+k+'&v='+v,true);x.send();}
+var mapa={12:'up',13:'down',14:'left',15:'right',0:'b',1:'a',2:'y',3:'x',9:'start',8:'select'};
+var antes={};
+setInterval(function(){var gps=navigator.getGamepads?navigator.getGamepads():[];var g=null;
+for(var i=0;i<gps.length;i++){if(gps[i]){g=gps[i];break;}}
+if(!g)return;document.getElementById('st').innerHTML='Controle conectado: '+g.id;
+for(var b in mapa){var v=g.buttons[b]&&g.buttons[b].pressed?1:0;
+if(antes[b]!==v){antes[b]=v;envia(mapa[b],v);}}
+var ax=g.axes[0]||0,ay=g.axes[1]||0;
+[['left',ax<-0.5],['right',ax>0.5],['up',ay<-0.5],['down',ay>0.5]].forEach(function(p){
+var v=p[1]?1:0;if(antes[p[0]]!==v){antes[p[0]]=v;envia(p[0],v);}});
+},50);
+</script></body></html>
